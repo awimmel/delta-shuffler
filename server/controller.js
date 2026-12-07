@@ -60,7 +60,6 @@ exports.spotifyLogin = async (req, res) => {
 			setTimeout(() => exitProgram(), 100);
 			return;
 		}
-		authHelper.setTokens(accessToken, refreshToken);
 
 		const meResp = await axios.get(`${spotifyApi}/me`, {
 			headers: { Authorization: `Bearer ${accessToken}` }
@@ -74,6 +73,7 @@ exports.spotifyLogin = async (req, res) => {
 			return;
 		}
 		authHelper.setUserId(userId);
+		authHelper.setTokens(accessToken, refreshToken);
 
 		res.send(
 			generateHtmlPage(

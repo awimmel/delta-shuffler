@@ -134,9 +134,13 @@ async function getTracks(initialUrl, isPlaylist) {
 	}
 
 	const trackVar = isPlaylist ? "item" : "track";
+	// Playlist items contain a Track or Episode object; saved songs use `track`.
+	const trackItems = items.filter(
+		item => item[trackVar]?.id && item[trackVar].type === "track"
+	);
 	const songs = Array.from(
-		items.reduce((map, item) => map.set(item[trackVar].id, item), new Map()).values()
-	).filter(item => !isPlaylist || item[trackVar].track);
+		trackItems.reduce((map, item) => map.set(item[trackVar].id, item), new Map()).values()
+	);
 	return orderSongs(songs, "added_at", false).map((item, index) => {
 		return {
 			id: item[trackVar].id,

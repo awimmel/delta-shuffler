@@ -30,7 +30,15 @@ exports.getAccessToken = async function () {
 				).toString("base64")}`
 			}
 		}
-	);
+	).catch(error => {
+		if (error.response?.data?.error === "invalid_grant") {
+			settings.accessToken = {};
+			settings.refreshToken = "";
+			fs.writeFileSync(filePath, JSON.stringify(settings));
+			error.code = "SPOTIFY_REAUTH_REQUIRED";
+		}
+		throw error;
+	});
 	if (refreshResp?.data?.access_token == null) {
 		throw new Error("Refresh token request failed!");
 	}
@@ -40,6 +48,9 @@ exports.getAccessToken = async function () {
 		lastRefresh: currDate
 	};
 	settings.accessToken = newAccessToken;
+	if (refreshResp.data.refresh_token) {
+		settings.refreshToken = refreshResp.data.refresh_token;
+	}
 
 	fs.writeFileSync(filePath, JSON.stringify(settings), err => {
 		if (err) {

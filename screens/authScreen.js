@@ -58,6 +58,7 @@ class AuthScreen {
 		this.clientIdBox = blessed.textbox({
 			parent: this.screen,
 			label: " Client Id:",
+			value: authHelper.getClientId(),
 			top: "50%+2",
 			left: "25%",
 			height: 3,
@@ -82,6 +83,8 @@ class AuthScreen {
 		this.clientSecretBox = blessed.textbox({
 			parent: this.screen,
 			label: " Client Secret:",
+			value: authHelper.getClientSecret(),
+			censor: true,
 			top: "50%+5",
 			left: "25%",
 			height: 3,
